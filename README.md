@@ -2,8 +2,6 @@
 
 A modern, self-hostable concert history tracker built with Next.js, Tailwind CSS, and SQLite.
 
-![ConcertLog Screenshot](public/window.svg)
-
 ## Features
 
 *   **Timeline View:** A beautiful, scrollable timeline of your concert history.
