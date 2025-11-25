@@ -1,36 +1,66 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ConcertLog
+
+A modern, self-hostable concert history tracker built with Next.js, Tailwind CSS, and SQLite.
+
+![ConcertLog Screenshot](public/window.svg)
+
+## Features
+
+*   **Timeline View:** A beautiful, scrollable timeline of your concert history.
+*   **Stats Dashboard:** Visualize your top artists, venues, and yearly activity.
+*   **Local Database:** Syncs data from setlist.fm to a local SQLite database for instant filtering and zero rate-limit issues.
+*   **Smart Grouping:** Automatically bundles multiple performances (e.g., festivals or openers) into a single "Show" entry.
+*   **Dark/Light Mode:** "Neon" aesthetic for dark mode, clean "Paper" look for light mode.
+*   **Dockerized:** Ready to deploy on any server or NAS.
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+*   [Node.js 20+](https://nodejs.org/) (for local dev)
+*   [Docker](https://www.docker.com/) (recommended for deployment)
+*   A [setlist.fm](https://www.setlist.fm/) account and API Key.
+
+### Environment Setup
+
+1.  Copy the template environment file:
+    ```bash
+    cp template.env .env.local
+    ```
+2.  Fill in your details in `.env.local`:
+    ```env
+    SETLISTFM_API_KEY="your_api_key_here"
+    SETLISTFM_USERNAME="your_username_here"
+    ```
+
+### Running Locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
+Open [http://localhost:3000](http://localhost:3000).
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Running with Docker
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+docker compose up --build
+```
+The app will be available at `http://localhost:3000`. The database will persist in the `./data` directory.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Usage
 
-## Learn More
+1.  **First Run:** On the home page, click the **"Sync Now"** button to fetch your history from setlist.fm. This may take a moment depending on how many concerts you've attended.
+2.  **Explore:** Use the date filters to find specific shows.
+3.  **Stats:** Click the "Stats" button in the header to see your analytics.
 
-To learn more about Next.js, take a look at the following resources:
+## Tech Stack
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+*   **Framework:** Next.js 15 (App Router)
+*   **Styling:** Tailwind CSS v4
+*   **Database:** SQLite (`better-sqlite3`)
+*   **API:** setlist.fm API
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## License
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+MIT
