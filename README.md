@@ -23,9 +23,9 @@ A modern, self-hostable concert history tracker built with Next.js, Tailwind CSS
 
 1.  Copy the template environment file:
     ```bash
-    cp template.env .env.local
+    cp template.env .env
     ```
-2.  Fill in your details in `.env.local`:
+2.  Fill in your details in `.env`:
     ```env
     SETLISTFM_API_KEY="your_api_key_here"
     SETLISTFM_USERNAME="your_username_here"
